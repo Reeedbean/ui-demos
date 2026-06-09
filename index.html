@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>65个UI组件/动效 Demo 预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .main-content {
+            padding: 160px 40px 40px;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .demo-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .demo-header {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .demo-number {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .demo-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .demo-meta {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .demo-content {
+            padding: 30px 20px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-info {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 12px;
+            color: #888;
+        }
+
+        .demo-info span {
+            margin-right: 15px;
+        }
+
+        .demo-info .label {
+            color: #555;
+        }
+
+        /* 隐藏未激活的分类 */
+        .category-section {
+            display: none;
+        }
+
+        .category-section.active {
+            display: block;
+        }
+    </style>
+    <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+    <div class="header">
+        <h1>80个UI组件/动效 Demo 预览</h1>
+        <p>交互类型、动效展示与组件化设计系统</p>
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-category="all">全部</div>
+            <div class="nav-tab" data-category="ui-text">UI-纯文字类</div>
+            <div class="nav-tab" data-category="ui-button">UI-Button</div>
+            <div class="nav-tab" data-category="ui-component">UI-组件</div>
+            <div class="nav-tab" data-category="ui-other">UI-其他</div>
+            <div class="nav-tab" data-category="effect-button">效果-Button</div>
+            <div class="nav-tab" data-category="effect-fullscreen">效果-全屏动效</div>
+            <div class="nav-tab" data-category="effect-partial">效果-局部动效</div>
+            <div class="nav-tab" data-category="prop">道具类</div>
+            <div class="nav-tab" data-category="feature">特色功能类</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- UI-纯文字类 (1-8) -->
+        <div class="category-section active" data-category="ui-text">
+            <h2 class="category-title">UI - 纯文字类</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">文字 Banner</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#01</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="text-banner">限时活动开启中</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">角色对话气泡</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#02</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="chat-bubble">
+                            <div class="chat-avatar"></div>
+                            <div class="chat-text">你好呀，今天过得怎么样？</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">剧情滚动旁白字幕</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 打字机效果</div>
+                        </div>
+                        <div class="demo-number">#03</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="narrator-text" id="narratorText"></div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>打字机效果
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">好感度标签</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#04</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="affection-tag">❤️ 好感度: 85</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">章节标题角标</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#05</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="chapter-badge">第一章 · 初遇</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">结局彩蛋文案</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#06</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="easter-egg-text">🎉 恭喜解锁隐藏结局！</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">新手引导 Tips</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#07</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="tips-text">💡 点击屏幕继续剧情</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">底部 Toast 提示文本</div>
+                            <div class="demo-meta">纯文字类 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#08</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="toast-text">保存成功</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI-Button (9-18) -->
+        <div class="category-section" data-category="ui-button">
+            <h2 class="category-title">UI - Button</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">关闭/返回文字 Button</div>
+                            <div class="demo-meta">Button / 单击 / 按钮轻微缩放+高亮变色</div>
+                        </div>
+                        <div class="demo-number">#09</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-close">返回</button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮轻微缩放 + 高亮变色
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">剧情双抉择选项文字 Button</div>
+                            <div class="demo-meta">Button / 单击 / 按钮选中高亮+边框放大+粒子反馈</div>
+                        </div>
+                        <div class="demo-number">#10</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="choice-buttons">
+                            <button class="btn-choice" onclick="selectChoice(this)">选项 A: 接受邀请</button>
+                            <button class="btn-choice" onclick="selectChoice(this)">选项 B: 婉言拒绝</button>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮选中高亮 + 边框放大 + 粒子反馈
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">语音触发文字 Button</div>
+                            <div class="demo-meta">Button / 单击 / 按钮震动+播放图标旋转+音效</div>
+                        </div>
+                        <div class="demo-number">#11</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-voice" onclick="playVoice(this)">
+                            <span class="voice-icon">🔊</span>
+                            <span>播放语音</span>
+                        </button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮震动 + 播放图标旋转 + 音效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">长按交互文字 Button</div>
+                            <div class="demo-meta">Button / 长按 / 按钮进度条填充+长按高亮+震动</div>
+                        </div>
+                        <div class="demo-number">#12</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-longpress" id="btnLongPress">
+                            <div class="longpress-progress"></div>
+                            <span>长按触发</span>
+                        </button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>长按
+                        <span class="label">动效:</span>按钮进度条填充 + 长按高亮 + 震动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">章节跳转文字 Button</div>
+                            <div class="demo-meta">Button / 单击 / 按钮缩放+淡入淡出转场+箭头动效</div>
+                        </div>
+                        <div class="demo-number">#13</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-chapter" onclick="jumpChapter(this)">
+                            <span>下一章</span>
+                            <span class="chapter-arrow">→</span>
+                        </button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮缩放 + 淡入淡出转场 + 箭头动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">新手引导按钮</div>
+                            <div class="demo-meta">Button / 单击 / 按钮高亮闪烁+手势指引+光晕扩散</div>
+                        </div>
+                        <div class="demo-number">#14</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="btn-guide"></div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮高亮闪烁 + 手势指引 + 光晕扩散
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">点触玩法引导按钮</div>
+                            <div class="demo-meta">Button / 单击 / 点击波纹+指引箭头+高亮呼吸</div>
+                        </div>
+                        <div class="demo-number">#15</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-tap-hint" onclick="tapHint(this)">点击这里</button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>点击波纹 + 指引箭头 + 高亮呼吸
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">高亮指引引导按钮</div>
+                            <div class="demo-meta">Button / 单击 / 按钮放大闪烁+粒子环绕+震动</div>
+                        </div>
+                        <div class="demo-number">#16</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-highlight" onclick="highlightBtn(this)">重要按钮</button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮放大闪烁 + 粒子环绕 + 震动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">手势引导箭头按钮</div>
+                            <div class="demo-meta">Button / 单击 / 箭头循环指向+点击波纹+高亮</div>
+                        </div>
+                        <div class="demo-number">#17</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-gesture" onclick="gestureTap(this)">
+                            <span class="gesture-arrow">👆</span>
+                            <span>滑动解锁</span>
+                        </button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>箭头循环指向 + 点击波纹 + 高亮
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">投票组件</div>
+                            <div class="demo-meta">Button / 单击 / 选项打勾+进度条跳动+数值变化</div>
+                        </div>
+                        <div class="demo-number">#18</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="vote-component">
+                            <div class="vote-option" onclick="vote(this, 65)">
+                                <span class="vote-check">✓</span>
+                                <span>选项 A</span>
+                                <div class="vote-bar"><div class="vote-fill" style="width: 65%"></div></div>
+                                <span class="vote-count">65%</span>
+                            </div>
+                            <div class="vote-option" onclick="vote(this, 35)">
+                                <span class="vote-check">✓</span>
+                                <span>选项 B</span>
+                                <div class="vote-bar"><div class="vote-fill" style="width: 35%"></div></div>
+                                <span class="vote-count">35%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>选项打勾 + 进度条跳动 + 数值变化
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI-组件 (19-27) -->
+        <div class="category-section" data-category="ui-component">
+            <h2 class="category-title">UI - 组件</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">好感进度卡片</div>
+                            <div class="demo-meta">组件 / 无交互 / 数值跳动+进度条渐变填充</div>
+                        </div>
+                        <div class="demo-number">#19</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="affection-card">
+                            <div class="affection-label">好感度</div>
+                            <div class="affection-value" data-value="78">0</div>
+                            <div class="affection-bar">
+                                <div class="affection-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>数值跳动 + 进度条渐变填充
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">剧情章节进度条</div>
+                            <div class="demo-meta">组件 / 无交互 / 进度条平滑填充+节点高亮</div>
+                        </div>
+                        <div class="demo-number">#20</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="chapter-progress">
+                            <div class="progress-line">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <div class="progress-nodes">
+                                <div class="node completed"></div>
+                                <div class="node completed"></div>
+                                <div class="node active"></div>
+                                <div class="node"></div>
+                                <div class="node"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>进度条平滑填充 + 节点高亮
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">角色立绘信息面板</div>
+                            <div class="demo-meta">组件 / 单击 / 面板展开+淡入+角色轻微晃动</div>
+                        </div>
+                        <div class="demo-number">#21</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="character-panel" onclick="toggleCharacterPanel(this)">
+                            <div class="character-avatar"></div>
+                            <div class="character-info">
+                                <div class="character-name">角色名称</div>
+                                <div class="character-desc">点击查看详情</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>面板展开 + 淡入 + 角色轻微晃动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">背包道具组件</div>
+                            <div class="demo-meta">组件 / 单击 / 道具选中边框高亮+轻微缩放</div>
+                        </div>
+                        <div class="demo-number">#22</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="inventory-grid">
+                            <div class="inventory-item" onclick="selectItem(this)">🗡️</div>
+                            <div class="inventory-item" onclick="selectItem(this)">🛡️</div>
+                            <div class="inventory-item" onclick="selectItem(this)">💊</div>
+                            <div class="inventory-item" onclick="selectItem(this)">💎</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>道具选中边框高亮 + 轻微缩放
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">礼物投喂组件</div>
+                            <div class="demo-meta">组件 / 单击 / 礼物飞出+投喂特效+好感度跳动</div>
+                        </div>
+                        <div class="demo-number">#24</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="gift-feed" onclick="feedGift(this)">
+                            <div class="gift-icon">🎁</div>
+                            <div class="gift-btn">投喂礼物</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>礼物飞出 + 投喂特效 + 好感度跳动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">剧情分支选项卡</div>
+                            <div class="demo-meta">组件 / 单击 / 选项卡切换+淡入淡出+箭头指引</div>
+                        </div>
+                        <div class="demo-number">#25</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="branch-tabs">
+                            <div class="branch-tab active" onclick="switchBranch(this, 0)">主线</div>
+                            <div class="branch-tab" onclick="switchBranch(this, 1)">支线 A</div>
+                            <div class="branch-tab" onclick="switchBranch(this, 2)">支线 B</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>选项卡切换 + 淡入淡出 + 箭头指引
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">头像框&昵称组件</div>
+                            <div class="demo-meta">组件 / 无交互 / 头像轻微呼吸动效</div>
+                        </div>
+                        <div class="demo-number">#26</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="avatar-name">
+                            <div class="avatar-frame">
+                                <div class="avatar-img">👤</div>
+                            </div>
+                            <div class="nickname">玩家昵称</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>头像轻微呼吸动效
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- UI-其他 (28-41) -->
+        <div class="category-section" data-category="ui-other">
+            <h2 class="category-title">UI - 其他</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">常规功能按钮</div>
+                            <div class="demo-meta">其他 / 单击 / 按钮缩放+高亮+点击音效</div>
+                        </div>
+                        <div class="demo-number">#28</div>
+                    </div>
+                    <div class="demo-content">
+                        <button class="btn-normal" onclick="normalClick(this)">功能按钮</button>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>按钮缩放 + 高亮 + 点击音效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">状态指示器</div>
+                            <div class="demo-meta">其他 / 无交互 / 指示器呼吸闪烁+颜色切换</div>
+                        </div>
+                        <div class="demo-number">#32</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="status-indicator">
+                            <div class="status-dot online"></div>
+                            <span>在线</span>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>指示器呼吸闪烁 + 颜色切换
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">HUD 悬浮信息组件</div>
+                            <div class="demo-meta">其他 / 无交互 / 信息淡入淡出+轻微上浮</div>
+                        </div>
+                        <div class="demo-number">#33</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="hud-info">
+                            <div class="hud-item">HP: 100/100</div>
+                            <div class="hud-item">MP: 80/100</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>信息淡入淡出 + 轻微上浮
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">全局字体资源</div>
+                            <div class="demo-meta">其他 / 无交互 / 无动效</div>
+                        </div>
+                        <div class="demo-number">#34</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="font-sample">
+                            <div class="font-lg">大号字体</div>
+                            <div class="font-md">中号字体</div>
+                            <div class="font-sm">小号字体</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>无动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">新手引导箭头</div>
+                            <div class="demo-meta">其他 / 无交互 / 箭头循环指向+闪烁指引</div>
+                        </div>
+                        <div class="demo-number">#35</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="guide-arrow">⬇️</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>箭头循环指向 + 闪烁指引
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">倒计时组件</div>
+                            <div class="demo-meta">其他 / 无交互 / 数字跳动+最后3秒闪烁</div>
+                        </div>
+                        <div class="demo-number">#37</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="countdown" id="countdown">10</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>数字跳动 + 最后3秒闪烁
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">背景模糊遮罩层</div>
+                            <div class="demo-meta">其他 / 无交互 / 遮罩渐变显示/隐藏</div>
+                        </div>
+                        <div class="demo-number">#38</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="blur-mask-demo">
+                            <div class="blur-bg">背景内容</div>
+                            <div class="blur-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>遮罩渐变显示/隐藏
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">语音进度条</div>
+                            <div class="demo-meta">其他 / 无交互 / 进度平滑播放+波形跳动</div>
+                        </div>
+                        <div class="demo-number">#39</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="voice-progress">
+                            <div class="wave-bar" style="height: 20%"></div>
+                            <div class="wave-bar" style="height: 60%"></div>
+                            <div class="wave-bar" style="height: 40%"></div>
+                            <div class="wave-bar" style="height: 80%"></div>
+                            <div class="wave-bar" style="height: 30%"></div>
+                            <div class="wave-bar" style="height: 70%"></div>
+                            <div class="wave-bar" style="height: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>进度平滑播放 + 波形跳动
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 效果-Button (42-57) -->
+        <div class="category-section" data-category="effect-button">
+            <h2 class="category-title">效果 - Button</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">贴纸异形 Button</div>
+                            <div class="demo-meta">Button / 单击 / 贴纸缩放+高亮+震动反馈</div>
+                        </div>
+                        <div class="demo-number">#42</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="sticker-btn" onclick="stickerTap(this)">🏷️</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>贴纸缩放 + 高亮 + 震动反馈
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">场景门物件异形 Button</div>
+                            <div class="demo-meta">Button / 单击 / 门打开动画+灯光透出+震动</div>
+                        </div>
+                        <div class="demo-number">#43</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="door-btn" onclick="openDoor(this)">
+                            <div class="door-frame">
+                                <div class="door-left"></div>
+                                <div class="door-right"></div>
+                                <div class="door-light"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>门打开动画 + 灯光透出 + 震动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">场景窗户异形 Button</div>
+                            <div class="demo-meta">Button / 单击 / 窗户光影变化+轻微震动</div>
+                        </div>
+                        <div class="demo-number">#44</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="window-btn" onclick="tapWindow(this)">
+                            <div class="window-frame">
+                                <div class="window-light"></div>
+                                <div class="window-pane"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>窗户光影变化 + 轻微震动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">礼物摆件异形 Button</div>
+                            <div class="demo-meta">Button / 单击 / 礼物发光+飘带特效+轻微旋转</div>
+                        </div>
+                        <div class="demo-number">#45</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="gift-obj-btn" onclick="giftObjTap(this)">🎁</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>礼物发光 + 飘带特效 + 轻微旋转
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">场景隐藏彩蛋热点 Button</div>
+                            <div class="demo-meta">Button / 单击 / 彩蛋弹出+粒子爆发+惊喜动效</div>
+                        </div>
+                        <div class="demo-number">#46</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="easter-egg-btn" onclick="revealEasterEgg(this)">?</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>彩蛋弹出 + 粒子爆发 + 惊喜动效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">求签简易异形组件</div>
+                            <div class="demo-meta">Button / 单击/摇晃 / 签筒晃动+签条弹出+光晕闪烁</div>
+                        </div>
+                        <div class="demo-number">#47</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="fortune-stick" onclick="shakeStick(this)">
+                            <div class="stick-container">🎋</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击/摇晃
+                        <span class="label">动效:</span>签筒晃动 + 签条弹出 + 光晕闪烁
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">运势签异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 签条展开+文字浮现+金光特效</div>
+                        </div>
+                        <div class="demo-number">#48</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="luck-slip" onclick="openLuckSlip(this)">
+                            <div class="slip-folded">签</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>签条展开 + 文字浮现 + 金光特效
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">星座卡异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 星座卡翻转+星光粒子+星座高亮</div>
+                        </div>
+                        <div class="demo-number">#49</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="zodiac-card" onclick="flipZodiac(this)">
+                            <div class="zodiac-front">♈</div>
+                            <div class="zodiac-back">白羊座</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>星座卡翻转 + 星光粒子 + 星座高亮
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">塔罗牌异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 塔罗牌翻面+光晕扩散+图案显示</div>
+                        </div>
+                        <div class="demo-number">#50</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="tarot-card" onclick="flipTarot(this)">
+                            <div class="tarot-front">🃏</div>
+                            <div class="tarot-back">命运之轮</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>塔罗牌翻面 + 光晕扩散 + 图案显示
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">转盘异形组件</div>
+                            <div class="demo-meta">Button / 单击/长按 / 转盘旋转+指针定格+奖励高亮</div>
+                        </div>
+                        <div class="demo-number">#51</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="wheel-container" onclick="spinWheel(this)">
+                            <div class="wheel" id="wheel">🎯</div>
+                            <div class="wheel-pointer">▲</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击/长按
+                        <span class="label">动效:</span>转盘旋转 + 指针定格 + 奖励高亮
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">水晶球异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 水晶球发光+光影流动+画面浮现</div>
+                        </div>
+                        <div class="demo-number">#52</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="crystal-ball" onclick="gazeCrystal(this)">🔮</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>水晶球发光 + 光影流动 + 画面浮现
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">卦签异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 卦签弹出+文字显示+轻微震动</div>
+                        </div>
+                        <div class="demo-number">#53</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="hexagram-stick" onclick="drawHexagram(this)">爻</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>卦签弹出 + 文字显示 + 轻微震动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">生肖卡异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 生肖卡高亮+生肖动画+边框闪光</div>
+                        </div>
+                        <div class="demo-number">#54</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="zodiac-animal" onclick="revealAnimal(this)">🐉</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>生肖卡高亮 + 生肖动画 + 边框闪光
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">祈福牌异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 祈福牌发光+飘带飘动+文字浮现</div>
+                        </div>
+                        <div class="demo-number">#55</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="prayer-board" onclick="prayBoard(this)">🎋</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>祈福牌发光 + 飘带飘动 + 文字浮现
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">幸运签异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 幸运签展开+彩虹光效+文字跳动</div>
+                        </div>
+                        <div class="demo-number">#56</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="lucky-slip" onclick="openLucky(this)">🌈</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>幸运签展开 + 彩虹光效 + 文字跳动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">占星盘异形组件</div>
+                            <div class="demo-meta">Button / 单击 / 占星盘旋转+星点闪烁+连线发光</div>
+                        </div>
+                        <div class="demo-number">#57</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="astro-chart" onclick="spinAstro(this)">✨</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>占星盘旋转 + 星点闪烁 + 连线发光
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 效果-全屏动效 (58-62) -->
+        <div class="category-section" data-category="effect-fullscreen">
+            <h2 class="category-title">效果 - 全屏动效</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">节气全屏特效</div>
+                            <div class="demo-meta">全屏动效 / 无交互 / 全屏覆盖+亮度渐变</div>
+                        </div>
+                        <div class="demo-number">#58</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="weather-effect rain" id="weatherEffect">
+                            <div class="weather-label">点击切换天气</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>全屏覆盖 + 亮度渐变
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">剧情全屏彩蛋特效</div>
+                            <div class="demo-meta">全屏动效 / 无交互 / 全屏粒子爆发+亮度闪烁</div>
+                        </div>
+                        <div class="demo-number">#59</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="fullscreen-egg" id="fullscreenEgg">
+                            <div class="egg-particles"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>全屏粒子爆发 + 亮度闪烁
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">全樱花氛围特效</div>
+                            <div class="demo-meta">全屏动效 / 无交互 / 樱花飘落+花瓣旋转+淡入淡出</div>
+                        </div>
+                        <div class="demo-number">#60</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="sakura-effect" id="sakuraEffect"></div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>樱花飘落 + 花瓣旋转 + 淡入淡出
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">全屏星光粒子光影特效</div>
+                            <div class="demo-meta">全屏动效 / 无交互 / 星光闪烁+粒子流动+光晕扩散</div>
+                        </div>
+                        <div class="demo-number">#61</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="starlight-effect" id="starlightEffect"></div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>星光闪烁 + 粒子流动 + 光晕扩散
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">黑白闪章节转场特效</div>
+                            <div class="demo-meta">全屏动效 / 无交互 / 屏幕黑白闪烁+快速淡入淡出</div>
+                        </div>
+                        <div class="demo-number">#62</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="flash-transition" id="flashTransition">
+                            <div class="flash-content">章节转场</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>屏幕黑白闪烁 + 快速淡入淡出
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 效果-局部动效 (63-65) -->
+        <div class="category-section" data-category="effect-partial">
+            <h2 class="category-title">效果 - 局部动效</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">选项选中反馈微动效</div>
+                            <div class="demo-meta">局部动效 / 单击 / 选项边框高亮+轻微缩放+打勾</div>
+                        </div>
+                        <div class="demo-number">#63</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="micro-option" onclick="microSelect(this)">
+                            <div class="micro-check">✓</div>
+                            <span>选中我</span>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>选项边框高亮 + 轻微缩放 + 打勾
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">道具触碰交互动效</div>
+                            <div class="demo-meta">局部动效 / 单击 / 道具发光+轻微上浮+粒子扩散</div>
+                        </div>
+                        <div class="demo-number">#64</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="item-touch" onclick="touchItem(this)">💎</div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>单击
+                        <span class="label">动效:</span>道具发光 + 轻微上浮 + 粒子扩散
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">人物待机循环小动作动效</div>
+                            <div class="demo-meta">局部动效 / 无交互 / 人物循环小动作+轻微晃动</div>
+                        </div>
+                        <div class="demo-number">#65</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="character-idle">
+                            <div class="idle-body">🧍</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>无交互
+                        <span class="label">动效:</span>人物循环小动作 + 轻微晃动
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 道具类 (66-71) -->
+        <div class="category-section" data-category="prop">
+            <h2 class="category-title">道具类</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">马克杯（带饮品纹理）</div>
+                            <div class="demo-meta">日常道具 / 点击饮用 / 杯子倾斜+液体减少动画</div>
+                        </div>
+                        <div class="demo-number">#66</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="mug-container" onclick="drinkMug(this)">
+                            <div class="mug-body">
+                                <div class="mug-liquid"></div>
+                            </div>
+                            <div class="mug-handle"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击饮用
+                        <span class="label">动效:</span>杯子倾斜 + 液体减少动画
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">智能手机模型（带屏幕界面）</div>
+                            <div class="demo-meta">日常道具 / 点击屏幕 / 屏幕亮起+弹出通知弹窗</div>
+                        </div>
+                        <div class="demo-number">#67</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="smartphone" onclick="togglePhone(this)">
+                            <div class="phone-screen">
+                                <div class="phone-notch"></div>
+                                <div class="phone-content">
+                                    <div class="phone-time">12:00</div>
+                                    <div class="phone-notification">📱 1条新消息</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击屏幕
+                        <span class="label">动效:</span>屏幕亮起过渡 + 弹出通知弹窗
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">汉堡 / 冰淇淋图标（卡通风格）</div>
+                            <div class="demo-meta">日常道具 / 点击食用 / 道具逐帧消失+咬痕动态效果</div>
+                        </div>
+                        <div class="demo-number">#68</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="food-item" onclick="eatFood(this)">
+                            <div class="food-emoji">🍔</div>
+                            <div class="bite-marks"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击食用
+                        <span class="label">动效:</span>道具逐帧消失 + 咬痕动态效果
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">雨伞（折叠状态）</div>
+                            <div class="demo-meta">场景道具 / 点击展开 / 雨伞从折叠到撑开的平滑动画</div>
+                        </div>
+                        <div class="demo-number">#69</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="umbrella-scene" onclick="toggleUmbrella(this)">
+                            <div class="rain-bg"></div>
+                            <div class="umbrella">
+                                <div class="umbrella-canopy"></div>
+                                <div class="umbrella-shaft"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击展开
+                        <span class="label">动效:</span>雨伞从折叠到撑开的平滑动画
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">手电筒（黑色筒状，带开关标识）</div>
+                            <div class="demo-meta">场景道具 / 点击开关 / 手电筒头部射出光束</div>
+                        </div>
+                        <div class="demo-number">#70</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="flashlight-scene" onclick="toggleFlashlight(this)">
+                            <div class="dark-bg">🔦</div>
+                            <div class="flashlight-beam"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击开关
+                        <span class="label">动效:</span>手电筒头部射出光束，照亮黑暗区域
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">钥匙（金属质感，带齿痕细节）</div>
+                            <div class="demo-meta">场景道具 / 拖动到锁孔 / 钥匙贴合锁孔时旋转动画</div>
+                        </div>
+                        <div class="demo-number">#71</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="key-lock-scene" id="keyLockScene">
+                            <div class="lock-hole">🔒</div>
+                            <div class="key-item" id="keyItem" draggable="true">🔑</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>拖动到锁孔
+                        <span class="label">动效:</span>钥匙贴合锁孔时旋转动画，锁芯反馈
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特色功能类 (72-80) -->
+        <div class="category-section" data-category="feature">
+            <h2 class="category-title">特色功能类</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">木质签筒 + 6 支签支</div>
+                            <div class="demo-meta">签筒类 / 点击/摇晃触发 / 签筒摇晃+签支随机掉落+弹跳</div>
+                        </div>
+                        <div class="demo-number">#72</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="fortune-tube" onclick="shakeTube(this)">
+                            <div class="tube-body">
+                                <div class="tube-stick">吉</div>
+                                <div class="tube-stick">凶</div>
+                                <div class="tube-stick">吉</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击/摇晃触发
+                        <span class="label">动效:</span>签筒左右摇晃 + 签支随机掉落，落地时有弹跳
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">物理摇晃感应</div>
+                            <div class="demo-meta">摇晃互动类 / 物理摇晃感应 / 屏幕波纹特效+内容随机切换</div>
+                        </div>
+                        <div class="demo-number">#73</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="shake-sensor" onclick="simulateShake(this)">
+                            <div class="shake-card" id="shakeCard">🎴</div>
+                            <div class="shake-hint">点击模拟摇晃</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>物理摇晃感应
+                        <span class="label">动效:</span>屏幕出现波纹特效，伴随内容随机切换
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">摇奖机（带透明窗口，内有彩色球）</div>
+                            <div class="demo-meta">摇晃互动类 / 摇晃手机 / 球粒高速滚动+停止后弹出中奖号码</div>
+                        </div>
+                        <div class="demo-number">#74</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="lottery-machine" onclick="shakeLottery(this)">
+                            <div class="machine-window">
+                                <div class="lottery-ball" style="--color: #ff6b6b;">1</div>
+                                <div class="lottery-ball" style="--color: #feca57;">2</div>
+                                <div class="lottery-ball" style="--color: #48dbfb;">3</div>
+                            </div>
+                            <div class="machine-result" id="lotteryResult"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>摇晃手机
+                        <span class="label">动效:</span>奖机内球粒高速滚动，停止后弹出中奖号码
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">火柴图标 + 火柴盒背景</div>
+                            <div class="demo-meta">滑动/拖动类 / 滑动火柴头到盒面 / 滑动轨迹生成火星+火柴点燃</div>
+                        </div>
+                        <div class="demo-number">#75</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="match-scene" id="matchScene">
+                            <div class="match-box">
+                                <div class="match-striker"></div>
+                            </div>
+                            <div class="match-stick" id="matchStick" draggable="true">🪵</div>
+                            <div class="match-flame" id="matchFlame"></div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>滑动火柴头到盒面
+                        <span class="label">动效:</span>滑动轨迹生成火星，火柴点燃时火焰跳动
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">拼图碎片（带图案边缘，共 4 块）</div>
+                            <div class="demo-meta">滑动/拖动类 / 拖动到对应拼图位 / 碎片贴合时产生吸附效果+发光提示</div>
+                        </div>
+                        <div class="demo-number">#76</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="puzzle-game" id="puzzleGame">
+                            <div class="puzzle-board">
+                                <div class="puzzle-slot" data-index="0"></div>
+                                <div class="puzzle-slot" data-index="1"></div>
+                                <div class="puzzle-slot" data-index="2"></div>
+                                <div class="puzzle-slot" data-index="3"></div>
+                            </div>
+                            <div class="puzzle-pieces">
+                                <div class="puzzle-piece" data-index="1" draggable="true">🌸</div>
+                                <div class="puzzle-piece" data-index="0" draggable="true">🌺</div>
+                                <div class="puzzle-piece" data-index="3" draggable="true">🌻</div>
+                                <div class="puzzle-piece" data-index="2" draggable="true">🌷</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>拖动到对应拼图位
+                        <span class="label">动效:</span>碎片贴合时产生吸附效果，拼接处发光提示
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">宝藏箱子（带锁链，表面有花纹）</div>
+                            <div class="demo-meta">长按互动类 / 长按解锁 / 长按过程中锁链逐渐断裂，箱子最终弹开</div>
+                        </div>
+                        <div class="demo-number">#77</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="treasure-chest" id="treasureChest">
+                            <div class="chest-body">
+                                <div class="chest-lid">📦</div>
+                                <div class="chest-chains">
+                                    <div class="chain" id="chain1">⛓️</div>
+                                    <div class="chain" id="chain2">⛓️</div>
+                                </div>
+                            </div>
+                            <div class="chest-progress">
+                                <div class="chest-fill" id="chestFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>长按解锁
+                        <span class="label">动效:</span>长按过程中锁链逐渐断裂，箱子最终弹开
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">半透明进度条（带"长按获取"文字）</div>
+                            <div class="demo-meta">长按互动类 / 长按填充进度 / 进度条从左到右渐变填充，满进度时图标渐显</div>
+                        </div>
+                        <div class="demo-number">#78</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="hold-progress-container" id="holdProgressContainer">
+                            <div class="hold-label">长按获取</div>
+                            <div class="hold-bar">
+                                <div class="hold-fill" id="holdFill"></div>
+                            </div>
+                            <div class="hold-reward" id="holdReward">🎁</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>长按填充进度
+                        <span class="label">动效:</span>进度条从左到右渐变填充，满进度时图标渐显
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">隐形热区（覆盖场景中的"云朵"元素）</div>
+                            <div class="demo-meta">特殊触发类 / 点击隐形区域 / 云朵散开，露出隐藏奖品/文字内容</div>
+                        </div>
+                        <div class="demo-number">#79</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="cloud-scene" onclick="revealCloud(this)">
+                            <div class="cloud cloud-1">☁️</div>
+                            <div class="cloud cloud-2">☁️</div>
+                            <div class="cloud cloud-3">☁️</div>
+                            <div class="cloud-reward" id="cloudReward">🏆</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>点击隐形区域
+                        <span class="label">动效:</span>云朵散开，露出隐藏奖品/文字内容
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div>
+                            <div class="demo-name">双指缩放标识</div>
+                            <div class="demo-meta">特殊触发类 / 双指捏合/张开 / 目标元素随手势缩放，边缘有模糊过渡</div>
+                        </div>
+                        <div class="demo-number">#80</div>
+                    </div>
+                    <div class="demo-content">
+                        <div class="pinch-zoom-container" id="pinchContainer">
+                            <div class="pinch-target" id="pinchTarget">🗺️</div>
+                            <div class="pinch-hint">👌 捏合缩放</div>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <span class="label">交互:</span>双指捏合/张开
+                        <span class="label">动效:</span>目标元素随手势缩放，边缘有模糊过渡
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="demos.js"></script>
+</body>
+</html>
